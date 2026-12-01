@@ -613,3 +613,25 @@ figure { margin: 0; }
   .header-actions { justify-self: end; }
   .printing-help-open .header-inner { display: flex; }
 }
+
+/* Keep each kit photograph with its inventory entry. */
+.markdown-body ul:has(> li > img[alt="魔术板三角翼套件与配件包"]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+.markdown-body ul:has(> li > img[alt="魔术板三角翼套件与配件包"]) > li {
+  margin: 0;
+  break-inside: avoid;
+}
+.markdown-body ul:has(> li > img[alt="魔术板三角翼套件与配件包"]) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  object-position: left top;
+  margin: 6px 0 0;
+}

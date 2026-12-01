@@ -159,10 +159,10 @@ test('unpublished hero candidates are absent from the homepage', () => {
 test('a direct aircraft link has only its own ordered chapters', () => {
   const context = site.getArticleContext('fixed-wing-simulator');
   assert.equal(context.key, 'fixed-wing');
-  assert.deepEqual(context.articles, ['fixed-wing-path', 'fixed-wing-simulator', 'moyi90', 'first-flight-check', 'after-moyi90-airframes']);
+  assert.deepEqual(context.articles, ['fixed-wing-path', 'fixed-wing-simulator', 'magic-board-delta', 'moyi90', 'first-flight-check', 'after-moyi90-airframes']);
   const sidebar = site.renderSidebar(context, 'moyi90');
   const mainChapters = sidebar.match(/<nav>([\s\S]*?)<\/nav>/)[1];
-  assert.equal((mainChapters.match(/class="chapter"/g) || []).length, 5);
+  assert.equal((mainChapters.match(/class="chapter"/g) || []).length, 6);
   assert.ok(!mainChapters.includes('fpv-path'));
   assert.ok(!mainChapters.includes('association-intro'));
   assert.match(mainChapters, /article=moyi90[^>]+aria-current="page"/);
@@ -374,7 +374,7 @@ test('moyi video notes have a parent section and subordinate operation headings'
   const body = articleBody('01_新人指南/固定翼入门/02_魔翼90制作.md');
   const headings = site.extractHeadings(body);
   const top = headings.filter(item => item.level === 2).map(item => item.text);
-  assert.deepEqual(top, ['材料在哪里', '先看完整制作视频', '制作视频的补充与注意事项', '制作完成后的关键设置', '制作完成后的下一步']);
+  assert.deepEqual(top, ['材料在哪里', '完整制作视频', '制作视频的补充与注意事项', '制作完成后的关键设置', '制作完成后的下一步']);
   const notes = body.split('## 制作视频的补充与注意事项')[1].split('## 制作完成后的关键设置')[0];
   assert.ok(notes.includes('以下文字是对制作视频的补充和注意事项'));
   for (const title of ['胶水选择', '翼台制作', '电机固定座位置']) {
