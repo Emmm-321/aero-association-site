@@ -603,9 +603,10 @@ function renderInline(text) {
       html += src ? `<img src="${escapeAttr(src)}" alt="${escapeAttr(match[1])}"${dimensions} loading="lazy">` : escapeHtml(match[1]);
     } else if (match[3] !== undefined) {
       const href = safeUrl(match[4]);
+      const download = /^\/knowledge\/assets\/files\/.+\.stl$/i.test(match[4]);
       const external = /^https?:\/\//i.test(href) || (href.startsWith('/') && !href.startsWith(SITE_ROOT.pathname + '?') && href !== SITE_ROOT.pathname);
       const detail = printingDetailKey(href, match[3]);
-      html += href ? `<a href="${escapeAttr(href)}"${detail ? ` data-print-detail="${escapeAttr(detail)}" aria-haspopup="dialog"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(match[3])}</a>` : escapeHtml(match[3]);
+      html += href ? `<a href="${escapeAttr(href)}"${detail ? ` data-print-detail="${escapeAttr(detail)}" aria-haspopup="dialog"` : ''}${download ? ' download' : external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(match[3])}</a>` : escapeHtml(match[3]);
     } else if (match[5] !== undefined) html += `<code>${escapeHtml(match[5])}</code>`;
     else html += `<strong>${escapeHtml(match[6])}</strong>`;
     position = match.index + match[0].length;

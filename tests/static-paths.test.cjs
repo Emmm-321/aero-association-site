@@ -26,6 +26,12 @@ test('repository-path video links keep the full asset path', () => {
   assert.ok(html.includes('/aero-association-site/knowledge/assets/videos/demo.mp4'));
 });
 
+test('local STL links download directly under the repository path', () => {
+  const site = subpathSite();
+  const html = site.renderMarkdown('[下载保护圈](/knowledge/assets/files/x20/x20-圈.STL)');
+  assert.match(html, /<a href="\/aero-association-site\/knowledge\/assets\/files\/x20\/x20-%E5%9C%88\.STL" download>/);
+});
+
 test('generated pages and legacy queries resolve to the same article', () => {
   const site = subpathSite({'article-fpv-path.html': 'article=fpv-path', 'activities.html': 'page=activities'});
   assert.equal(site.readLocation('https://example.github.io/aero-association-site/article-fpv-path.html').id, 'fpv-path');
